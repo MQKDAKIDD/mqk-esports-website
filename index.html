@@ -1,486 +1,1162 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MQK Esports</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MQK Esports — Official</title>
+  <meta name="description" content="Official MQK Esports hub — multi-game org for competitive play, content, and community." />
 
-<style>
-:root{
-  --bg:#05070c;
-  --card:#0d1220;
-  --accent:#3b82f6;
-  --accent2:#9333ea;
-  --text:#ffffff;
-  --muted:#9aa4b2;
-  --border:#1c2333;
-}
+  <style>
+    :root{
+      --bg:#050610;
+      --bg2:#04040c;
+      --card:rgba(255,255,255,.07);
+      --card2:rgba(255,255,255,.10);
+      --stroke:rgba(255,255,255,.12);
+      --text:#f2f4ff;
+      --muted:rgba(242,244,255,.72);
 
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  font-family:"Segoe UI", sans-serif;
-}
+      /* MQK palette */
+      --p1:#a855f7;  /* purple */
+      --p2:#7c3aed;
+      --c1:#22d3ee;  /* cyan */
+      --c2:#06b6d4;
+      --hot:#ff3d7f;
 
-body{
-  background: radial-gradient(circle at top, #0b1325, #05070c 65%);
-  color:var(--text);
-}
+      --shadow: 0 18px 65px rgba(0,0,0,.55);
+      --r:18px;
+      --max:1180px;
+    }
 
-/* NAVBAR */
-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:16px 50px;
-  background:rgba(5,7,12,0.85);
-  backdrop-filter: blur(12px);
-  border-bottom:1px solid var(--border);
-  position:sticky;
-  top:0;
-  z-index:100;
-}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 14% 10%, rgba(168,85,247,.28), transparent 58%),
+        radial-gradient(1000px 640px at 84% 14%, rgba(34,211,238,.20), transparent 60%),
+        radial-gradient(900px 520px at 55% 110%, rgba(255,61,127,.12), transparent 60%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      overflow-x:hidden;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:var(--max); margin:0 auto; padding:0 18px}
 
-.logo-box{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
+    /* animated background details */
+    .bg-grid{
+      position:fixed; inset:0; pointer-events:none;
+      background:
+        linear-gradient(transparent 0, rgba(255,255,255,.05) 1px, transparent 1px),
+        linear-gradient(90deg, transparent 0, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity:.20;
+      mask-image: radial-gradient(circle at 50% 18%, black 0 55%, transparent 80%);
+      z-index:-3;
+    }
+    .bg-glow{
+      position:fixed; inset:-18%; pointer-events:none;
+      background:
+        radial-gradient(560px 340px at 18% 16%, rgba(168,85,247,.34), transparent 65%),
+        radial-gradient(600px 360px at 86% 18%, rgba(34,211,238,.24), transparent 65%),
+        radial-gradient(520px 320px at 60% 80%, rgba(255,61,127,.14), transparent 65%);
+      filter: blur(10px);
+      animation: floatGlow 8s ease-in-out infinite alternate;
+      z-index:-4;
+      opacity:.95;
+    }
+    @keyframes floatGlow{
+      from{transform: translate3d(0,0,0) scale(1);}
+      to{transform: translate3d(0,-10px,0) scale(1.03);}
+    }
 
-.logo-box img{
-  height:38px;
-}
+    /* NAV */
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      background: rgba(6,6,18,.66);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav{
+      height:74px;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      font-weight:950; text-transform:uppercase; letter-spacing:.9px;
+    }
+    .brand img{
+      width:44px;height:44px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      object-fit:contain;
+      filter: drop-shadow(0 0 18px rgba(168,85,247,.28));
+    }
+    .brand small{
+      display:block;
+      margin-top:2px;
+      font-weight:700;
+      letter-spacing:.2px;
+      color:var(--muted);
+      text-transform:none;
+      font-size:12px;
+    }
 
-.logo-box h1{
-  font-size:22px;
-  letter-spacing:3px;
-}
+    .links{
+      display:flex; align-items:center; gap:10px;
+      flex-wrap:wrap; justify-content:flex-end;
+    }
+    .links a{
+      font-size:13px;
+      padding:9px 12px;
+      border-radius:999px;
+      border:1px solid transparent;
+      color:rgba(242,244,255,.88);
+      transition:.18s ease;
+      white-space:nowrap;
+    }
+    .links a:hover{
+      border-color:rgba(255,255,255,.14);
+      background:rgba(255,255,255,.05);
+      transform: translateY(-1px);
+    }
+    .links .cta{
+      border-color:rgba(34,211,238,.25);
+      background: linear-gradient(135deg, rgba(168,85,247,.16), rgba(34,211,238,.10));
+      box-shadow: 0 0 24px rgba(34,211,238,.12);
+      font-weight:950;
+    }
 
-nav a{
-  margin-left:22px;
-  text-decoration:none;
-  color:var(--muted);
-  font-weight:500;
-  transition:.2s;
-}
+    /* HERO */
+    .hero{padding:72px 0 28px}
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    @media(max-width:980px){.heroGrid{grid-template-columns:1fr}}
 
-nav a:hover{
-  color:var(--accent);
-}
+    .heroCard{
+      position:relative;
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: calc(var(--r) + 6px);
+      background:
+        radial-gradient(900px 420px at 20% 10%, rgba(168,85,247,.24), transparent 62%),
+        radial-gradient(740px 380px at 95% 30%, rgba(34,211,238,.18), transparent 62%),
+        linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .heroCard::after{
+      content:"";
+      position:absolute; right:-110px; bottom:-120px;
+      width:360px; height:360px;
+      background:url("assets/mqk-logo.png") no-repeat center/contain;
+      opacity:.07;
+      transform: rotate(-10deg);
+      pointer-events:none;
+    }
+    .heroInner{padding:30px 26px; position:relative; z-index:1}
 
-/* HERO */
-.hero{
-  text-align:center;
-  padding:110px 20px 80px;
-}
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.18);
+      color:rgba(242,244,255,.82);
+      font-size:12px;
+      letter-spacing:.35px;
+      font-weight:950;
+    }
+    .dot{
+      width:9px;height:9px;border-radius:50%;
+      background: linear-gradient(180deg, var(--p1), var(--c1));
+      box-shadow: 0 0 16px rgba(168,85,247,.45);
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(36px, 4.2vw, 60px);
+      line-height:1.02;
+      letter-spacing:-.8px;
+      font-weight:1000;
+      text-transform:uppercase;
+    }
+    .gradText{
+      background: linear-gradient(90deg, #ffffff, rgba(255,255,255,.90), rgba(168,85,247,.98), rgba(34,211,238,.92));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      filter: drop-shadow(0 0 16px rgba(168,85,247,.12));
+    }
+    .sub{
+      margin:0;
+      color:var(--muted);
+      font-size:15px;
+      line-height:1.6;
+      max-width: 72ch;
+    }
+    .heroBtns{
+      margin-top:18px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:12px 16px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.05);
+      font-weight:950;
+      font-size:13px;
+      letter-spacing:.25px;
+      transition:.18s ease;
+    }
+    .btn:hover{
+      transform: translateY(-2px);
+      border-color: rgba(168,85,247,.55);
+      box-shadow: 0 0 22px rgba(168,85,247,.16);
+    }
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(168,85,247,.45), rgba(34,211,238,.22));
+      border-color: rgba(168,85,247,.40);
+    }
+    .btn.alt{ border-color: rgba(34,211,238,.25); }
+    .btn.ghost{ border-color: rgba(255,255,255,.12); }
 
-.hero h2{
-  font-size:56px;
-  font-weight:900;
-  letter-spacing:2px;
-  background: linear-gradient(90deg, var(--accent), var(--accent2));
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-}
+    .pillRow{
+      margin-top:14px;
+      display:flex; flex-wrap:wrap; gap:10px;
+      color:rgba(242,244,255,.78);
+      font-size:12px;
+    }
+    .pill{
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.16);
+    }
 
-.hero p{
-  margin-top:14px;
-  color:var(--muted);
-  font-size:18px;
-}
+    /* Side Card */
+    .sideCard{
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: calc(var(--r) + 6px);
+      background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.03));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .sideInner{padding:24px}
+    .miniTitle{
+      font-weight:1000;
+      text-transform:uppercase;
+      letter-spacing:.6px;
+      font-size:12px;
+      color:rgba(242,244,255,.82);
+      margin:0 0 10px;
+    }
+    .statGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    .stat{
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(0,0,0,.18);
+      border-radius:16px;
+      padding:14px;
+    }
+    .stat b{display:block; font-size:18px}
+    .stat span{display:block; margin-top:4px; color:var(--muted); font-size:12px}
+    .callout{
+      margin-top:14px;
+      border-radius:16px;
+      border:1px solid rgba(34,211,238,.22);
+      background: linear-gradient(135deg, rgba(168,85,247,.12), rgba(34,211,238,.08));
+      padding:14px;
+      color:rgba(242,244,255,.88);
+      font-size:13px;
+      line-height:1.45;
+    }
 
-.hero-buttons{
-  margin-top:28px;
-  display:flex;
-  justify-content:center;
-  gap:14px;
-  flex-wrap:wrap;
-}
+    /* Sections */
+    .section{padding:28px 0}
+    .section h2{
+      margin:0;
+      font-size:22px;
+      text-transform:uppercase;
+      letter-spacing:.6px;
+      font-weight:1000;
+    }
+    .section p{
+      margin:10px 0 0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.6;
+      max-width: 92ch;
+    }
 
-.btn{
-  padding:12px 22px;
-  border-radius:12px;
-  border:1px solid var(--border);
-  background:var(--card);
-  color:white;
-  text-decoration:none;
-  font-weight:600;
-  transition:.25s;
-}
+    /* Cards grid */
+    .grid3{
+      margin-top:16px;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    @media(max-width:980px){.grid3{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:640px){.grid3{grid-template-columns:1fr}}
+    .infoCard{
+      border:1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      border-radius: var(--r);
+      padding:16px;
+      box-shadow: 0 12px 34px rgba(0,0,0,.34);
+    }
+    .infoCard h3{
+      margin:0;
+      font-size:14px;
+      font-weight:1000;
+      text-transform:uppercase;
+      letter-spacing:.5px;
+    }
+    .infoCard .small{
+      margin-top:8px;
+      color:rgba(242,244,255,.70);
+      font-size:13px;
+      line-height:1.5;
+    }
 
-.btn:hover{
-  border-color:var(--accent);
-  box-shadow:0 0 22px rgba(59,130,246,.35);
-  transform:translateY(-3px);
-}
+    /* Leadership row */
+    .founders{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    @media(max-width:860px){.founders{grid-template-columns:1fr}}
+    .founderCard{
+      position:relative;
+      border:1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border-radius: var(--r);
+      box-shadow: 0 14px 40px rgba(0,0,0,.38);
+      overflow:hidden;
+    }
+    .founderCard::after{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(520px 220px at 15% 10%, rgba(168,85,247,.20), transparent 60%),
+                  radial-gradient(520px 220px at 100% 0%, rgba(34,211,238,.14), transparent 60%);
+      opacity:.95;
+      pointer-events:none;
+    }
+    .founderInner{position:relative; z-index:1; padding:18px}
+    .rowTop{display:flex; gap:12px; align-items:center}
 
-.btn.primary{
-  background:linear-gradient(135deg, var(--accent), var(--accent2));
-  border:none;
-}
+    .avatar{
+      width:52px;height:52px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.12);
+      background: linear-gradient(135deg, rgba(168,85,247,.52), rgba(34,211,238,.22));
+      display:flex; align-items:center; justify-content:center;
+      font-weight:1000;
+      letter-spacing:.7px;
+      box-shadow: 0 0 22px rgba(168,85,247,.18);
+      flex:0 0 auto;
+    }
+    .who .name{
+      margin:0;
+      font-weight:1000;
+      letter-spacing:.5px;
+      text-transform:uppercase;
+      font-size:14px;
+    }
+    .who .role{
+      margin-top:3px;
+      color:var(--muted);
+      font-size:12px;
+    }
+    .bio{
+      margin-top:10px;
+      color:rgba(242,244,255,.72);
+      font-size:13px;
+      line-height:1.55;
+    }
+    .badge{
+      font-size:11px;
+      font-weight:1000;
+      text-transform:uppercase;
+      letter-spacing:.7px;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.20);
+      color:rgba(242,244,255,.90);
+      white-space:nowrap;
+    }
+    .badge.p{border-color: rgba(168,85,247,.25); background: rgba(168,85,247,.11)}
+    .badge.c{border-color: rgba(34,211,238,.22); background: rgba(34,211,238,.09)}
+    .badge.hot{border-color: rgba(255,61,127,.22); background: rgba(255,61,127,.08)}
 
-/* SECTION */
-.section{
-  padding:80px 70px;
-}
+    .chips{
+      margin-top:12px;
+      display:flex; flex-wrap:wrap; gap:8px;
+    }
+    .chip{
+      font-size:11px;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      color: rgba(242,244,255,.84);
+      white-space:nowrap;
+    }
+    .chip.p{border-color: rgba(168,85,247,.25); background: rgba(168,85,247,.10)}
+    .chip.c{border-color: rgba(34,211,238,.22); background: rgba(34,211,238,.08)}
+    .chip.hot{border-color: rgba(255,61,127,.22); background: rgba(255,61,127,.08)}
 
-.section h3{
-  font-size:34px;
-  margin-bottom:10px;
-}
+    /* Roster grid */
+    .roster{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    @media(max-width:980px){.roster{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:640px){.roster{grid-template-columns:1fr}}
 
-.section p{
-  color:var(--muted);
-  margin-bottom:35px;
-  max-width:800px;
-}
+    .playerCard{
+      position:relative;
+      border:1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      border-radius: var(--r);
+      overflow:hidden;
+      box-shadow: 0 12px 34px rgba(0,0,0,.34);
+      transition:.18s ease;
+    }
+    .playerCard:hover{
+      transform: translateY(-4px);
+      border-color: rgba(168,85,247,.35);
+      box-shadow: 0 16px 44px rgba(0,0,0,.42);
+    }
+    .playerCard::after{
+      content:"";
+      position:absolute; right:-78px; bottom:-90px;
+      width:240px; height:240px;
+      background:url("assets/mqk-logo.png") no-repeat center/contain;
+      opacity:.05;
+      transform: rotate(-12deg);
+      pointer-events:none;
+    }
+    .playerInner{
+      padding:16px;
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      position:relative;
+      z-index:1;
+    }
 
-/* ROSTER GRID */
-.roster{
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
-  gap:24px;
-}
+    /* Content section */
+    .twoCol{
+      margin-top:16px;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:14px;
+      align-items:stretch;
+    }
+    @media(max-width:980px){.twoCol{grid-template-columns:1fr}}
+    .embed{
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: var(--r);
+      background: rgba(0,0,0,.18);
+      overflow:hidden;
+      box-shadow: 0 12px 34px rgba(0,0,0,.34);
+    }
+    .embed .top{
+      padding:12px 14px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px;
+    }
+    .embed .top b{
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.6px;
+    }
+    .embed .frame{
+      width:100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, rgba(168,85,247,.10), rgba(34,211,238,.08));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      color:rgba(242,244,255,.75);
+      text-align:center;
+      font-size:13px;
+      line-height:1.5;
+    }
 
-.card{
-  background: linear-gradient(160deg, #0d1220, #090e19);
-  border:1px solid var(--border);
-  border-radius:20px;
-  padding:24px;
-  transition:.25s;
-  position:relative;
-  overflow:hidden;
-}
+    /* Social buttons */
+    .socials{
+      margin-top:16px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    .socials a{
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.16);
+      font-weight:950;
+      font-size:13px;
+      transition:.18s ease;
+    }
+    .socials a:hover{
+      transform: translateY(-2px);
+      border-color: rgba(34,211,238,.55);
+      box-shadow: 0 0 20px rgba(34,211,238,.14);
+    }
 
-.card:hover{
-  transform:translateY(-8px);
-  border-color:var(--accent);
-}
+    footer{
+      text-align:center;
+      padding:36px 10px 46px;
+      color:rgba(242,244,255,.62);
+      font-size:12px;
+      border-top:1px solid rgba(255,255,255,.08);
+      margin-top:28px;
+    }
 
-.player{
-  display:flex;
-  align-items:center;
-  gap:16px;
-}
-
-.avatar{
-  width:58px;
-  height:58px;
-  border-radius:14px;
-  background:linear-gradient(135deg, var(--accent), var(--accent2));
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  font-weight:900;
-  font-size:20px;
-  letter-spacing:1px;
-  box-shadow:0 0 25px rgba(59,130,246,.35);
-}
-
-.name{
-  font-size:19px;
-  font-weight:700;
-}
-
-.role{
-  font-size:13px;
-  color:var(--muted);
-}
-
-.bio{
-  margin-top:10px;
-  font-size:13px;
-  color:var(--muted);
-  line-height:1.5;
-}
-
-.tags{
-  margin-top:16px;
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-}
-
-.tag{
-  font-size:12px;
-  padding:5px 12px;
-  border-radius:999px;
-  background:#0f1629;
-  border:1px solid var(--border);
-  color:var(--accent);
-  font-weight:500;
-}
-
-/* JOIN FORM (NETLIFY READY) */
-form{
-  margin-top:25px;
-  max-width:500px;
-  display:grid;
-  gap:12px;
-}
-
-input, textarea{
-  padding:12px;
-  border-radius:10px;
-  border:1px solid var(--border);
-  background:#0d1220;
-  color:white;
-}
-
-textarea{
-  resize:none;
-  height:120px;
-}
-
-button{
-  padding:12px;
-  border-radius:10px;
-  border:none;
-  background:linear-gradient(135deg, var(--accent), var(--accent2));
-  color:white;
-  font-weight:700;
-  cursor:pointer;
-}
-
-/* SOCIALS */
-.socials{
-  display:flex;
-  gap:16px;
-  flex-wrap:wrap;
-}
-
-.socials a{
-  padding:11px 20px;
-  border-radius:12px;
-  border:1px solid var(--border);
-  background:var(--card);
-  text-decoration:none;
-  color:white;
-  transition:.25s;
-  font-weight:600;
-}
-
-.socials a:hover{
-  border-color:var(--accent);
-  box-shadow:0 0 22px rgba(59,130,246,.4);
-  transform:translateY(-3px);
-}
-
-/* FOOTER */
-footer{
-  text-align:center;
-  padding:45px 20px;
-  color:var(--muted);
-  border-top:1px solid var(--border);
-  margin-top:70px;
-}
-</style>
+    @media(max-width:560px){
+      .links{display:none}
+      .heroInner{padding:26px 18px}
+      .sideInner{padding:18px}
+    }
+  </style>
 </head>
 
 <body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
 
-<header>
-  <div class="logo-box">
-    <img src="assets/mqk-logo.png" alt="MQK Logo">
-    <h1>MQK ESPORTS</h1>
-  </div>
-  <nav>
-    <a href="#about">About</a>
-    <a href="#roster">Roster</a>
-    <a href="#join">Join</a>
-    <a href="#socials">Socials</a>
-  </nav>
-</header>
+  <!-- NAV -->
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#top">
+          <img src="assets/mqk-logo.png" alt="MQK Logo" />
+          <div>
+            MQK Esports
+            <small>Competitive • Content • Community</small>
+          </div>
+        </a>
+        <div class="links">
+          <a href="#about">About</a>
+          <a href="#games">Games</a>
+          <a href="#leadership">Leadership</a>
+          <a href="#roster">Roster</a>
+          <a href="#content">Content</a>
+          <a href="#merch">Merch</a>
+          <a class="cta" href="#join">Join MQK</a>
+        </div>
+      </div>
+    </div>
+  </header>
 
-<section class="hero">
-  <h2>MQK Esports</h2>
-  <p>Competitive • Content • Community</p>
+  <!-- HERO -->
+  <main id="top" class="hero">
+    <div class="container">
+      <div class="heroGrid">
 
-  <div class="hero-buttons">
-    <a class="btn primary" href="#join">Join MQK</a>
-    <a class="btn" href="#roster">View Roster</a>
-    <a class="btn" href="#socials">Follow Us</a>
+        <section class="heroCard">
+          <div class="heroInner">
+            <div class="kicker"><span class="dot"></span> Official MQK Organization</div>
+            <h1><span class="gradText">MQK Esports</span></h1>
+            <p class="sub">
+              Multi-game squad built on skill, consistency, and culture. We run competitive matches,
+              stream content, and build community across the games we love.
+            </p>
+
+            <div class="heroBtns">
+              <a class="btn primary" href="https://discord.gg/ap2cRWXXv" target="_blank" rel="noopener">Join Discord</a>
+              <a class="btn alt" href="#roster">View Roster</a>
+              <a class="btn ghost" href="#content">Watch Content</a>
+              <a class="btn ghost" href="#join">How to Join</a>
+            </div>
+
+            <div class="pillRow">
+              <span class="pill">50% Competitive</span>
+              <span class="pill">50% Content</span>
+              <span class="pill">We Play a Lot of Games</span>
+              <span class="pill">ARPG/MMO Enjoyers</span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="sideCard">
+          <div class="sideInner">
+            <div class="miniTitle">MQK Snapshot</div>
+            <div class="statGrid">
+              <div class="stat"><b>Divisions</b><span>2K + Multi-Game</span></div>
+              <div class="stat"><b>Style</b><span>Sweaty + Funny</span></div>
+              <div class="stat"><b>Content</b><span>Clips, streams, edits</span></div>
+              <div class="stat"><b>Merch</b><span>Drops coming soon</span></div>
+            </div>
+            <div class="callout">
+              <b style="color:white;">Goal:</b> make MQK look like a real org from day one — roster, roles, content, and community all in one place.
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <h2>About MQK</h2>
+      <p>
+        MQK Esports is more than a clan — it’s a brand. We compete in NBA 2K and also run a multi-game community
+        for ARPG/MMO/open-world co-op games (the kind of grindy games with builds, loot, and progression).
+        This site is our official HQ for roster updates, content drops, and future merch.
+      </p>
+
+      <div class="grid3">
+        <div class="infoCard">
+          <h3>Competitive</h3>
+          <div class="small">We lock in when it’s time to win — smart roles, clean communication, high IQ gameplay.</div>
+        </div>
+        <div class="infoCard">
+          <h3>Content</h3>
+          <div class="small">Streams, clips, edits, highlights, and squad moments — not just gameplay, it’s culture.</div>
+        </div>
+        <div class="infoCard">
+          <h3>Community</h3>
+          <div class="small">Discord is the home base. If you’re chill + talented + consistent, you’ll fit right in.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAMES / DIVISIONS -->
+  <section class="section" id="games">
+  <div class="container">
+    <h2>Games & Divisions</h2>
+    <p>
+      MQK is a multi-game org. We run competitive titles for wins + clips,
+      and we grind progression games for builds, bosses, and co-op runs.
+      If it’s fun and has moments, we’re on it.
+    </p>
+
+    <div class="grid3">
+
+      <div class="infoCard">
+        <h3>NBA 2K Division</h3>
+        <div class="small">
+          Main comp focus — structured roles, smart rotations, and squad chemistry.
+        </div>
+        <div class="chips">
+          <span class="chip c">Competitive</span>
+          <span class="chip p">2K</span>
+          <span class="chip">Teamplay</span>
+        </div>
+      </div>
+
+      <div class="infoCard">
+        <h3>Fortnite</h3>
+        <div class="small">
+          Fast fights, smart rotates, and highlight moments — pubs, ranked, and content runs.
+        </div>
+        <div class="chips">
+          <span class="chip c">Shooter</span>
+          <span class="chip">Highlights</span>
+          <span class="chip hot">Clips</span>
+        </div>
+      </div>
+
+      <div class="infoCard">
+        <h3>Roblox</h3>
+        <div class="small">
+          We play what’s trending — anime games, open-world, co-op, grinding and goofy moments.
+        </div>
+        <div class="chips">
+          <span class="chip">Variety</span>
+          <span class="chip c">Co-op</span>
+          <span class="chip p">Community</span>
+        </div>
+      </div>
+
+      <div class="infoCard">
+        <h3>Elden Ring</h3>
+        <div class="small">
+          Boss runs, builds, and tough fights — the grind lane for real.
+        </div>
+        <div class="chips">
+          <span class="chip p">Souls</span>
+          <span class="chip">Builds</span>
+          <span class="chip c">Bosses</span>
+        </div>
+      </div>
+
+      <div class="infoCard">
+        <h3>Madden</h3>
+        <div class="small">
+          Competitive games, schemes, and trash talk — clean offense and lockdown defense.
+        </div>
+        <div class="chips">
+          <span class="chip c">Competitive</span>
+          <span class="chip">Schemes</span>
+          <span class="chip p">Clutch</span>
+        </div>
+      </div>
+
+      <div class="infoCard">
+        <h3>Monster Hunter</h3>
+        <div class="small">
+          Co-op hunts, gear upgrades, and boss farming — grind + teamwork.
+        </div>
+        <div class="chips">
+          <span class="chip c">Co-op</span>
+          <span class="chip">Grind</span>
+          <span class="chip p">Bosses</span>
+        </div>
+      </div>
+
+      <div class="infoCard">
+        <h3>ARK</h3>
+        <div class="small">
+          Survival runs, base building, raids, and chaos — the squad lane.
+        </div>
+        <div class="chips">
+          <span class="chip">Survival</span>
+          <span class="chip c">Co-op</span>
+          <span class="chip hot">Chaos</span>
+        </div>
+      </div>
+
+      <div class="infoCard">
+        <h3>GTA</h3>
+        <div class="small">
+          RP vibes, missions, and content moments — we make it entertaining.
+        </div>
+        <div class="chips">
+          <span class="chip">Open-World</span>
+          <span class="chip c">Content</span>
+          <span class="chip p">Crew</span>
+        </div>
+      </div>
+
+      <div class="infoCard">
+        <h3>Black Myth: Wukong</h3>
+        <div class="small">
+          Story, combat, and boss runs — perfect for clips and challenge content.
+        </div>
+        <div class="chips">
+          <span class="chip p">ARPG</span>
+          <span class="chip">Combat</span>
+          <span class="chip c">Bosses</span>
+        </div>
+      </div>
+
+    </div>
+
+    <p style="margin-top:14px; color:rgba(242,244,255,.70); font-size:13px; line-height:1.55;">
+      <b style="color:white;">And many more…</b> We rotate games depending on what’s hot, what’s fun,
+      and what the squad is locked in on.
+    </p>
   </div>
 </section>
 
-<section class="section" id="about">
-  <h3>About MQK</h3>
-  <p>
-    MQK Esports is a gaming organization built on skill, creativity, and community.
-    We compete in games like NBA 2K and beyond while creating content, apparel, and culture.
-    MQK isn’t just a clan — it’s a brand and a movement.
-  </p>
-</section>
 
-<section class="section" id="roster">
-  <h3>MQK Leadership</h3>
+  <!-- LEADERSHIP -->
+  <section class="section" id="leadership">
+    <div class="container">
+      <h2>Leadership</h2>
+      <p>Clear structure like a real org (founder + co-leaders + captain roles).</p>
 
-  <div class="roster">
+      <div class="founders">
+        <div class="founderCard">
+          <div class="founderInner">
+            <div class="rowTop">
+              <div class="avatar">MK</div>
+              <div class="who">
+                <p class="name">MQK_DA_KIDD</p>
+                <div class="role">Founder • Main Guard • All-Around</div>
+              </div>
+              <div style="margin-left:auto; display:flex; gap:8px; flex-wrap:wrap;">
+                <span class="badge p">Founder</span>
+                <span class="badge c">Primary Guard</span>
+                <span class="badge hot">All-Around</span>
+              </div>
+            </div>
+            <div class="bio">
+              Runs the offense and does everything — scoring, playmaking, defense, and leadership. Sets the pace for MQK across games.
+            </div>
+            <div class="chips">
+              <span class="chip p">Shot/Pass</span>
+              <span class="chip c">Defense</span>
+              <span class="chip">Leadership</span>
+            </div>
+          </div>
+        </div>
 
-    <div class="card">
-      <div class="player">
-        <div class="avatar">MK</div>
-        <div>
-          <div class="name">MQK_DA_KIDD</div>
-          <div class="role">Founder / Leader</div>
+        <div class="founderCard">
+          <div class="founderInner">
+            <div class="rowTop">
+              <div class="avatar">DB</div>
+              <div class="who">
+                <p class="name">MQK_TRULY_DB</p>
+                <div class="role">Co-Leader • Editor • Shot Creator</div>
+              </div>
+              <div style="margin-left:auto; display:flex; gap:8px; flex-wrap:wrap;">
+                <span class="badge p">Co-Leader</span>
+                <span class="badge c">Editor</span>
+                <span class="badge hot">Creator</span>
+              </div>
+            </div>
+            <div class="bio">
+              Creative engine of MQK — edits, visuals, branding, and content direction. On the sticks: shot creator who can make something out of nothing.
+            </div>
+            <div class="chips">
+              <span class="chip c">Editing</span>
+              <span class="chip p">Branding</span>
+              <span class="chip">Shot Creation</span>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="bio">
-        Visionary behind MQK. Leads competitive strategy, brand direction, and overall growth of the organization.
-      </div>
-      <div class="tags">
-        <span class="tag">Founder</span>
-        <span class="tag">Leader</span>
-        <span class="tag">Content</span>
-      </div>
-    </div>
 
-    <div class="card">
-      <div class="player">
-        <div class="avatar">DB</div>
-        <div>
-          <div class="name">MQK_TRULY_DB</div>
-          <div class="role">Co-Founder / Editor / Creative Lead</div>
+      <div class="founders" style="margin-top:14px;">
+        <div class="founderCard">
+          <div class="founderInner">
+            <div class="rowTop">
+              <div class="avatar">KV</div>
+              <div class="who">
+                <p class="name">MQK_K33VO</p>
+                <div class="role">Co-Leader • Dunker • Slasher</div>
+              </div>
+              <div style="margin-left:auto; display:flex; gap:8px; flex-wrap:wrap;">
+                <span class="badge p">Co-Leader</span>
+                <span class="badge hot">Finisher</span>
+              </div>
+            </div>
+            <div class="bio">
+              Co-leader who brings pressure at the rim — athletic finishes, momentum plays, and energy that shifts games.
+            </div>
+            <div class="chips">
+              <span class="chip hot">Dunker</span>
+              <span class="chip">Slasher</span>
+              <span class="chip c">Energy</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="founderCard">
+          <div class="founderInner">
+            <div class="rowTop">
+              <div class="avatar">DT</div>
+              <div class="who">
+                <p class="name">MQK_DA_TRUTH</p>
+                <div class="role">Captain • Big Man</div>
+              </div>
+              <div style="margin-left:auto; display:flex; gap:8px; flex-wrap:wrap;">
+                <span class="badge c">Captain</span>
+                <span class="badge p">Big</span>
+              </div>
+            </div>
+            <div class="bio">
+              Paint anchor for MQK — boards, screens, interior presence, and smart rotations. Keeps the team stable.
+            </div>
+            <div class="chips">
+              <span class="chip p">Rebounds</span>
+              <span class="chip">Screens</span>
+              <span class="chip c">Paint Control</span>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="bio">
-        Co-founder of MQK and creative engine behind edits, visuals, and branding. Shapes the identity and storytelling of the team.
-      </div>
-      <div class="tags">
-        <span class="tag">Co-Founder</span>
-        <span class="tag">Editor</span>
-        <span class="tag">Creative</span>
+
+    </div>
+  </section>
+
+  <!-- ROSTER -->
+  <section class="section" id="roster">
+    <div class="container">
+      <h2>Roster</h2>
+      <p>All members currently added to the website (avatars only).</p>
+
+      <div class="roster">
+
+        <!-- SHOOTERS -->
+        <div class="playerCard">
+          <div class="playerInner">
+            <div class="avatar">Z1</div>
+            <div>
+              <p class="who name">MQK_Zayee1</p>
+              <div class="who role">Shooter • Floor Spacer</div>
+              <div class="chips">
+                <span class="chip c">Shooter</span>
+                <span class="chip">Catch & Shoot</span>
+                <span class="chip p">Spacing</span>
+              </div>
+              <div class="bio">A bucket from deep. Keeps the floor spaced and punishes help defense.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="playerCard">
+          <div class="playerInner">
+            <div class="avatar">SD</div>
+            <div>
+              <p class="who name">ShowtimeDeuce2k</p>
+              <div class="who role">Shooter • Highlight Threat</div>
+              <div class="chips">
+                <span class="chip c">Shooter</span>
+                <span class="chip hot">Highlights</span>
+                <span class="chip">Clutch</span>
+              </div>
+              <div class="bio">Shot maker with moments. When it’s time to swing momentum, he shows up.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DUNKERS -->
+        <div class="playerCard">
+          <div class="playerInner">
+            <div class="avatar">H5</div>
+            <div>
+              <p class="who name">MQK_Hunch52</p>
+              <div class="who role">Dunker • Slasher</div>
+              <div class="chips">
+                <span class="chip hot">Dunker</span>
+                <span class="chip">Rim Pressure</span>
+                <span class="chip p">Athletic</span>
+              </div>
+              <div class="bio">Attacks the rim and plays downhill. Forces the defense to collapse.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="playerCard">
+          <div class="playerInner">
+            <div class="avatar">KV</div>
+            <div>
+              <p class="who name">MQK_K33VO</p>
+              <div class="who role">Dunker • Slasher • Co-Leader</div>
+              <div class="chips">
+                <span class="chip hot">Dunker</span>
+                <span class="chip">Slasher</span>
+                <span class="chip c">Co-Leader</span>
+              </div>
+              <div class="bio">Explosive finisher who brings energy and leadership. Pure pressure at the rim.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BIG -->
+        <div class="playerCard">
+          <div class="playerInner">
+            <div class="avatar">DT</div>
+            <div>
+              <p class="who name">MQK_DA_TRUTH</p>
+              <div class="who role">Big Man • Captain</div>
+              <div class="chips">
+                <span class="chip p">Big</span>
+                <span class="chip">Boards</span>
+                <span class="chip c">Captain</span>
+              </div>
+              <div class="bio">Controls the paint — rebounds, screens, and tough inside presence.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CREATIVE / SHOT CREATOR -->
+        <div class="playerCard">
+          <div class="playerInner">
+            <div class="avatar">DB</div>
+            <div>
+              <p class="who name">MQK_TRULY_DB</p>
+              <div class="who role">Shot Creator • Editor • Co-Leader</div>
+              <div class="chips">
+                <span class="chip c">Creator</span>
+                <span class="chip p">Editor</span>
+                <span class="chip">Co-Leader</span>
+              </div>
+              <div class="bio">Creates offense and creates content. The edits + the buckets.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUPPORT / VERSATILE -->
+        <div class="playerCard">
+          <div class="playerInner">
+            <div class="avatar">LK</div>
+            <div>
+              <p class="who name">MQK_LOWKEY</p>
+              <div class="who role">Core Member • Versatile</div>
+              <div class="chips">
+                <span class="chip">Teamplay</span>
+                <span class="chip c">Versatile</span>
+                <span class="chip p">IQ</span>
+              </div>
+              <div class="bio">Does the little things that win games — smart reads, solid support, clean teamwork.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="playerCard">
+          <div class="playerInner">
+            <div class="avatar">JY</div>
+            <div>
+              <p class="who name">MQK_JAYO_</p>
+              <div class="who role">Member • Next Up</div>
+              <div class="chips">
+                <span class="chip c">Energy</span>
+                <span class="chip">Growth</span>
+                <span class="chip p">Next Up</span>
+              </div>
+              <div class="bio">Rising member — hungry, improving, and building his name with the squad.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOUNDER -->
+        <div class="playerCard">
+          <div class="playerInner">
+            <div class="avatar">MK</div>
+            <div>
+              <p class="who name">MQK_DA_KIDD</p>
+              <div class="who role">Founder • Main Guard • All-Around</div>
+              <div class="chips">
+                <span class="chip p">Founder</span>
+                <span class="chip c">Main Guard</span>
+                <span class="chip">All-Around</span>
+              </div>
+              <div class="bio">Primary guard who does everything — runs offense, scores, defends, leads across games.</div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
+  </section>
 
-  </div>
+  <!-- CONTENT -->
+  <section class="section" id="content">
+    <div class="container">
+      <h2>Content</h2>
+      <p>Tap in with MQK content across platforms. (You can embed videos later; for now this is clean + professional.)</p>
 
-  <h3 style="margin-top:50px;">MQK Core Roster</h3>
+      <div class="twoCol">
+        <div class="embed">
+          <div class="top">
+            <b>YouTube Channel</b>
+            <a class="btn alt" style="padding:8px 12px; border-radius:12px;" href="https://youtube.com/@mqk_da_kidd290?si=ElwVvWF2nW6xEEqG" target="_blank" rel="noopener">Open</a>
+          </div>
+          <div class="frame">
+            Want a real video embed? Send me 1–3 YouTube video links and I’ll plug them in so they play on the site.
+          </div>
+        </div>
 
-  <div class="roster">
-
-    <div class="card">
-      <div class="player">
-        <div class="avatar">KV</div>
-        <div>
-          <div class="name">MQK_K33VO</div>
-          <div class="role">Shot Creator</div>
+        <div class="embed">
+          <div class="top">
+            <b>Clips & Updates</b>
+            <span class="badge c">Live Links</span>
+          </div>
+          <div style="padding:14px;">
+            <div class="socials">
+              <a href="https://www.tiktok.com/@mqkdakidd" target="_blank" rel="noopener">TikTok</a>
+              <a href="https://www.twitch.tv/videos/2648305556" target="_blank" rel="noopener">Twitch</a>
+              <a href="https://www.instagram.com/mqkdakidd?igsh=eHYxdXo0cmw3OWI4&utm_source=qr" target="_blank" rel="noopener">Instagram</a>
+              <a href="https://discord.gg/ap2cRWXXv" target="_blank" rel="noopener">Discord</a>
+            </div>
+            <p style="margin-top:12px; color:rgba(242,244,255,.70); font-size:13px; line-height:1.55;">
+              MQK posts highlights, edits, and multi-game moments. Discord is where we run squads, recruit, and plan content drops.
+            </p>
+          </div>
         </div>
       </div>
-      <div class="bio">Known for scoring ability and offensive creativity in competitive gameplay.</div>
-      <div class="tags">
-        <span class="tag">2K</span>
-        <span class="tag">Offense</span>
-      </div>
     </div>
+  </section>
 
-    <div class="card">
-      <div class="player">
-        <div class="avatar">HS</div>
-        <div>
-          <div class="name">MQK_Hunch52</div>
-          <div class="role">Defensive Player</div>
+  <!-- MERCH -->
+  <section class="section" id="merch">
+    <div class="container">
+      <h2>Merch Drops</h2>
+      <p>Merch is coming soon. This section is ready for product cards whenever you upload designs.</p>
+
+      <div class="grid3">
+        <div class="infoCard">
+          <h3>Drop #1 (Coming Soon)</h3>
+          <div class="small">Logo tees • hoodies • “Official MQK” colorways (purple/cyan/black).</div>
+        </div>
+        <div class="infoCard">
+          <h3>Gaming Accessories</h3>
+          <div class="small">Mouse pads • controller grips • stickers • banners (future add).</div>
+        </div>
+        <div class="infoCard">
+          <h3>Store Ready</h3>
+          <div class="small">When you’re ready, we’ll add checkout links per item (PayPal/Shopify/etc.).</div>
         </div>
       </div>
-      <div class="bio">Locks down opponents and brings defensive intensity to the team.</div>
-      <div class="tags">
-        <span class="tag">Defense</span>
-      </div>
     </div>
+  </section>
 
-    <div class="card">
-      <div class="player">
-        <div class="avatar">SD</div>
-        <div>
-          <div class="name">ShowtimeDeuce2k</div>
-          <div class="role">Highlight Player</div>
+  <!-- JOIN -->
+  <section class="section" id="join">
+    <div class="container">
+      <h2>Join MQK</h2>
+      <p>
+        GitHub Pages can’t process form submissions by itself, so we do it the esports way:
+        join the Discord + apply through a link (Google Form). Replace the placeholder when you create it.
+      </p>
+
+      <div class="grid3">
+        <div class="infoCard">
+          <h3>Step 1: Join Discord</h3>
+          <div class="small">This is where tryouts, squads, and announcements happen.</div>
+          <div style="margin-top:12px;">
+            <a class="btn primary" href="https://discord.gg/ap2cRWXXv" target="_blank" rel="noopener">Join MQK Discord</a>
+          </div>
+        </div>
+
+        <div class="infoCard">
+          <h3>Step 2: Apply (Link)</h3>
+          <div class="small">Make a Google Form and paste the link here (I’ll set it up if you want).</div>
+          <div style="margin-top:12px;">
+            <a class="btn alt" href="#" onclick="alert('Replace this with your Google Form link when you create it.'); return false;">Apply Link (Placeholder)</a>
+          </div>
+        </div>
+
+        <div class="infoCard">
+          <h3>What We Look For</h3>
+          <div class="small">
+            Skill + consistency + vibes. Multi-game players welcome (especially MMO/ARPG grinders).
+          </div>
         </div>
       </div>
-      <div class="bio">Creates highlight moments and viral plays for MQK content.</div>
-      <div class="tags">
-        <span class="tag">Clips</span>
-      </div>
     </div>
+  </section>
 
-    <div class="card">
-      <div class="player">
-        <div class="avatar">Z1</div>
-        <div>
-          <div class="name">MQK_Zayee1</div>
-          <div class="role">Clutch Player</div>
-        </div>
-      </div>
-      <div class="bio">Delivers under pressure and makes key plays in close games.</div>
-      <div class="tags">
-        <span class="tag">Clutch</span>
-      </div>
-    </div>
+  <footer>
+    © <span id="y"></span> MQK Esports • Built by MQK_DA_KIDD
+  </footer>
 
-    <div class="card">
-      <div class="player">
-        <div class="avatar">LK</div>
-        <div>
-          <div class="name">MQK_LOWKEY</div>
-          <div class="role">Core Member</div>
-        </div>
-      </div>
-      <div class="bio">Versatile player contributing to both gameplay and team chemistry.</div>
-      <div class="tags">
-        <span class="tag">Core</span>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="player">
-        <div class="avatar">JY</div>
-        <div>
-          <div class="name">MQK_JAYO_</div>
-          <div class="role">Member</div>
-        </div>
-      </div>
-      <div class="bio">Emerging talent representing the next generation of MQK players.</div>
-      <div class="tags">
-        <span class="tag">Member</span>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<section class="section" id="join">
-  <h3>Join MQK</h3>
-  <p>Think you got what it takes? Apply to join MQK below.</p>
-
-  <!-- NETLIFY FORM (works when deployed on Netlify) -->
-  <form name="mqk-join" method="POST" data-netlify="true">
-    <input type="hidden" name="form-name" value="mqk-join">
-    <input type="text" name="name" placeholder="Your Gamer Tag / Name" required>
-    <input type="text" name="game" placeholder="Main Game (e.g., 2K, Fortnite)" required>
-    <textarea name="message" placeholder="Why should MQK recruit you?"></textarea>
-    <button type="submit">Apply to MQK</button>
-  </form>
-</section>
-
-<section class="section" id="socials">
-  <h3>MQK Socials</h3>
-  <p>Follow the movement.</p>
-
-  <div class="socials">
-    <a href="https://youtube.com/@mqk_da_kidd290" target="_blank">YouTube</a>
-    <a href="https://www.tiktok.com/@mqkdakidd" target="_blank">TikTok</a>
-    <a href="https://www.twitch.tv/" target="_blank">Twitch</a>
-    <a href="https://discord.gg/ap2cRWXXv" target="_blank">Discord</a>
-    <a href="https://www.instagram.com/mqkdakidd" target="_blank">Instagram</a>
-  </div>
-</section>
-
-<footer>
-  © 2026 MQK Esports • Built by MQK_DA_KIDD
-</footer>
-
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
+
 
 
 
