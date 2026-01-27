@@ -1,697 +1,579 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MQK Esports — Official</title>
-  <meta name="description" content="MQK Esports official site — competitive gaming, content, merch, and community."/>
 
-  <!-- Pro esports font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#070812;
+      --bg2:#050510;
+      --card:#0e1022;
+      --text:#e9e9ff;
+      --muted:#a8a8c7;
+      --stroke:rgba(255,255,255,.10);
+      --neon1:#a855f7;  /* purple */
+      --neon2:#22d3ee;  /* cyan */
+      --good:#22c55e;
+      --warn:#f59e0b;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(900px 520px at 20% 8%, rgba(168,85,247,.20), transparent 60%),
+        radial-gradient(900px 520px at 80% 12%, rgba(34,211,238,.16), transparent 60%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      color:var(--text);
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,92%);margin:0 auto}
 
-<style>
-:root{
-  --bg0:#05030B;
-  --bg1:#090513;
-  --text:#F6F3FF;
-  --muted:rgba(246,243,255,.72);
-  --line:rgba(255,255,255,.10);
+    /* NAV */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(5,5,16,.65);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav .inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:900; letter-spacing:.8px;
+    }
+    .brand img{
+      width:38px; height:38px; object-fit:contain;
+      filter: drop-shadow(0 0 16px rgba(168,85,247,.35));
+    }
+    .brand span{font-size:14px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+    .links{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+    .links a{
+      color:var(--muted); font-weight:700; font-size:13px;
+      padding:8px 10px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.03);
+      transition:.15s ease;
+    }
+    .links a:hover{
+      color:var(--text);
+      border-color: rgba(168,85,247,.35);
+      transform: translateY(-1px);
+    }
 
-  /* MQK esports neon */
-  --p1:#7C2CFF; /* purple */
-  --p2:#FF2BD6; /* magenta */
-  --p3:#2EE6FF; /* cyan */
+    /* HERO */
+    .hero{padding:72px 0 34px}
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    @media(max-width:900px){ .heroGrid{grid-template-columns:1fr} }
 
-  --card:rgba(255,255,255,.045);
-  --card2:rgba(255,255,255,.03);
+    .panel{
+      position:relative;
+      background: linear-gradient(180deg, rgba(255,255,255,.04), transparent 45%), rgba(14,16,34,.82);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:22px;
+      overflow:hidden;
+      box-shadow: 0 18px 60px rgba(0,0,0,.55);
+    }
+    .panel::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(700px 250px at 20% 0%, rgba(168,85,247,.22), transparent 60%),
+        radial-gradient(700px 250px at 100% 20%, rgba(34,211,238,.18), transparent 55%);
+      opacity:.7;
+      pointer-events:none;
+    }
+    .panel::after{
+      content:"";
+      position:absolute; right:-90px; bottom:-110px;
+      width:320px; height:320px;
+      background: url("assets/mqk-logo.png") no-repeat center / contain;
+      opacity:.06;
+      transform: rotate(-10deg);
+      pointer-events:none;
+    }
+    .panel .content{position:relative; z-index:1; padding:24px}
 
-  --r:18px;
-  --r2:14px;
+    .kicker{
+      display:inline-flex; gap:10px; align-items:center;
+      padding:8px 12px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      color:var(--muted);
+      font-size:12px; font-weight:800;
+      letter-spacing:.45px;
+    }
+    .kicker .dot{
+      width:9px; height:9px; border-radius:50%;
+      background: linear-gradient(135deg, var(--neon1), var(--neon2));
+      box-shadow: 0 0 22px rgba(168,85,247,.45);
+    }
+    h1{
+      margin:14px 0 8px;
+      font-size:44px;
+      letter-spacing:.6px;
+      line-height:1.05;
+    }
+    @media(max-width:520px){ h1{font-size:36px} }
 
-  --shadow:0 18px 70px rgba(0,0,0,.62);
-  --shadow2:0 12px 40px rgba(0,0,0,.45);
-}
+    .sub{
+      color:var(--muted);
+      font-size:15px;
+      line-height:1.6;
+      max-width:62ch;
+    }
+    .ctaRow{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:11px 14px;
+      border-radius:14px;
+      font-weight:900;
+      letter-spacing:.4px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      cursor:pointer;
+      transition:.15s ease;
+    }
+    .btn:hover{transform:translateY(-1px); border-color: rgba(34,211,238,.45)}
+    .btn.primary{
+      border:none;
+      background: linear-gradient(135deg, rgba(168,85,247,.95), rgba(34,211,238,.88));
+      box-shadow: 0 18px 40px rgba(0,0,0,.45);
+    }
+    .btn.primary:hover{filter:brightness(1.05)}
 
-*{box-sizing:border-box}
-html,body{height:100%}
-body{
-  margin:0;
-  font-family:"Oxanium", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-  color:var(--text);
-  background:
-    radial-gradient(1200px 700px at 12% 10%, rgba(124,44,255,.22), transparent 55%),
-    radial-gradient(900px 560px at 85% 30%, rgba(255,43,214,.16), transparent 60%),
-    radial-gradient(900px 680px at 70% 95%, rgba(46,230,255,.10), transparent 60%),
-    linear-gradient(180deg, var(--bg1), var(--bg0));
-  overflow-x:hidden;
-}
+    .sideCard{
+      padding:22px;
+      display:flex; flex-direction:column; gap:14px;
+    }
+    .miniTitle{font-weight:900; letter-spacing:.4px}
+    .miniText{color:var(--muted); font-size:13px; line-height:1.6}
+    .statRow{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+    .stat{
+      border:1px solid rgba(255,255,255,.09);
+      background: rgba(255,255,255,.03);
+      padding:12px;
+      border-radius:16px;
+    }
+    .stat b{display:block;font-size:16px}
+    .stat span{color:var(--muted); font-size:12px}
 
-a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
+    /* SECTION */
+    .section{padding:44px 0}
+    .section h2{
+      margin:0 0 10px;
+      font-size:30px;
+      letter-spacing:.5px;
+    }
+    .section p{margin:0;color:var(--muted);line-height:1.7}
 
-.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+    /* ROSTER */
+    .rosterGrid{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:16px;
+    }
+    @media(max-width:900px){ .rosterGrid{grid-template-columns:repeat(2,1fr)} }
+    @media(max-width:620px){ .rosterGrid{grid-template-columns:1fr} }
 
-.topbar{
-  position:sticky; top:0; z-index:20;
-  background:rgba(5,3,11,.78);
-  backdrop-filter: blur(12px);
-  border-bottom:1px solid var(--line);
-  box-shadow:0 10px 40px rgba(124,44,255,.18);
-}
-.topbar:after{
-  content:"";
-  position:absolute;left:0;right:0;bottom:-1px;height:2px;
-  background: linear-gradient(90deg, transparent, rgba(124,44,255,.9), rgba(255,43,214,.75), rgba(46,230,255,.55), transparent);
-}
+    .card{
+      position:relative;
+      background: linear-gradient(180deg, rgba(255,255,255,.03), transparent 40%), var(--card);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:18px;
+      padding:18px;
+      overflow:hidden;
+      box-shadow: 0 16px 40px rgba(0,0,0,.45);
+      transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+    }
+    .card::after{
+      content:"";
+      position:absolute; right:-70px; bottom:-85px;
+      width:240px; height:240px;
+      background: url("assets/mqk-logo.png") no-repeat center / contain;
+      opacity:.05;
+      transform: rotate(-12deg);
+      pointer-events:none;
+    }
+    .card:hover{
+      transform: translateY(-3px);
+      border-color: rgba(168,85,247,.35);
+      box-shadow: 0 20px 60px rgba(0,0,0,.55);
+    }
+    .leader{
+      border-color: rgba(34,211,238,.28);
+    }
+    .leader:hover{border-color: rgba(34,211,238,.55)}
 
-.nav{
-  display:flex; align-items:center; justify-content:space-between;
-  height:70px;
-  gap:16px;
-}
-.brand{
-  display:flex; align-items:center; gap:12px;
-  min-width:240px;
-}
-.badge{
-  width:44px;height:44px;border-radius:14px;
-  background:linear-gradient(135deg,var(--p1),var(--p2));
-  box-shadow:0 0 40px rgba(124,44,255,.25);
-  display:grid;place-items:center;
-  font-weight:900; letter-spacing:.5px;
-}
-.brand .name{
-  display:flex; flex-direction:column; line-height:1.05;
-}
-.brand .name strong{font-size:14px; letter-spacing:1px}
-.brand .name span{font-size:12px;color:var(--muted)}
+    .top{
+      display:flex; align-items:center; gap:12px;
+      position:relative; z-index:1;
+    }
+    .avatar{
+      width:46px; height:46px; border-radius:14px;
+      display:grid; place-items:center;
+      background: linear-gradient(135deg, rgba(168,85,247,.35), rgba(34,211,238,.22));
+      border:1px solid rgba(255,255,255,.12);
+      color:var(--text);
+      font-weight:900;
+      letter-spacing:.6px;
+    }
+    .name h3{margin:0;font-size:18px;letter-spacing:.3px}
+    .name span{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative;z-index:1}
+    .tag{
+      font-size:12px;
+      color:var(--text);
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+    }
 
-.navlinks{
-  display:flex; align-items:center; gap:16px; flex-wrap:wrap;
-  justify-content:flex-end;
-}
-.navlinks a{
-  color:var(--muted);
-  font-weight:700;
-  font-size:13px;
-  letter-spacing:.4px;
-}
-.navlinks a:hover{color:var(--text)}
-.cta-row{display:flex; gap:10px; align-items:center}
+    /* SOCIALS */
+    .socialGrid{
+      margin-top:16px;
+      display:grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap:10px;
+    }
+    @media(max-width:900px){ .socialGrid{grid-template-columns:repeat(2,1fr)} }
+    @media(max-width:520px){ .socialGrid{grid-template-columns:1fr} }
+    .social{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      border-radius:16px;
+      padding:14px;
+      font-weight:900;
+      color:var(--text);
+      transition:.15s ease;
+      text-align:center;
+    }
+    .social:hover{transform:translateY(-2px); border-color: rgba(34,211,238,.45)}
+    .note{margin-top:10px;color:var(--muted);font-size:13px}
 
-.btn{
-  border:1px solid rgba(255,255,255,.14);
-  background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
-  color:var(--text);
-  padding:10px 14px;
-  border-radius:14px;
-  font-weight:900;
-  font-size:13px;
-  letter-spacing:.4px;
-  cursor:pointer;
-  transition:.18s ease;
-  display:inline-flex; align-items:center; gap:8px;
-}
-.btn:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.22)}
-.btn.primary{
-  border:none;
-  background:linear-gradient(135deg,var(--p1),var(--p2));
-  box-shadow:0 0 40px rgba(124,44,255,.35);
-}
-.btn.ghost{
-  background:transparent;
-  border:1px solid rgba(124,44,255,.35);
-}
-.pill{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:8px 12px;
-  border-radius:999px;
-  border:1px solid rgba(255,255,255,.12);
-  color:var(--muted);
-  font-weight:700;
-  font-size:12px;
-  background:rgba(255,255,255,.03);
-}
+    /* MERCH */
+    .merchGrid{
+      margin-top:16px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:16px;
+    }
+    @media(max-width:900px){ .merchGrid{grid-template-columns:1fr} }
+    .merchCard{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      border-radius:18px;
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .merchCard b{display:block;font-size:16px;margin-bottom:6px}
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 10px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      color:var(--muted); font-size:12px; font-weight:900;
+    }
 
-/* HERO */
-.hero{
-  position:relative;
-  padding:56px 0 20px;
-}
-.hero::before{
-  content:"";
-  position:absolute; inset:-120px -40px auto -40px;
-  height:520px;
-  background:
-    radial-gradient(closest-side at 25% 35%, rgba(124,44,255,.35), transparent 60%),
-    radial-gradient(closest-side at 70% 15%, rgba(255,43,214,.22), transparent 60%),
-    radial-gradient(closest-side at 80% 55%, rgba(46,230,255,.12), transparent 55%);
-  filter: blur(14px);
-  opacity:.9;
-  pointer-events:none;
-}
-
-/* Animated “arena lines” */
-.arena{
-  position:absolute; inset:-30px 0 auto 0;
-  height:520px;
-  pointer-events:none;
-  opacity:.35;
-  background:
-    repeating-linear-gradient(
-      90deg,
-      rgba(255,255,255,.08) 0px,
-      rgba(255,255,255,.08) 1px,
-      transparent 1px,
-      transparent 34px
-    );
-  mask-image: radial-gradient(circle at 35% 20%, black 0%, transparent 70%);
-  transform:skewY(-6deg);
-  animation: drift 10s linear infinite;
-}
-@keyframes drift{
-  0%{background-position:0 0}
-  100%{background-position:340px 0}
-}
-
-.hero-grid{
-  display:grid;
-  grid-template-columns:1.1fr .9fr;
-  gap:26px;
-  align-items:center;
-  position:relative;
-  z-index:2;
-}
-
-.kicker{
-  display:flex; gap:10px; align-items:center; flex-wrap:wrap;
-  margin-bottom:14px;
-}
-.kicker .dot{
-  width:10px;height:10px;border-radius:50%;
-  background:linear-gradient(135deg,var(--p3),var(--p1));
-  box-shadow:0 0 18px rgba(46,230,255,.35);
-}
-
-h1{
-  margin:0;
-  font-size:58px;
-  line-height:1.02;
-  letter-spacing:1px;
-}
-.glowtext{
-  background:linear-gradient(90deg,var(--text), rgba(246,243,255,.85), rgba(246,243,255,.65));
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  text-shadow:
-    0 0 28px rgba(124,44,255,.20),
-    0 0 40px rgba(255,43,214,.12);
-}
-
-.sub{
-  margin:14px 0 0;
-  color:var(--muted);
-  font-size:16px;
-  max-width:620px;
-}
-
-.hero-actions{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
-
-.hero-card{
-  background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
-  border:1px solid rgba(255,255,255,.12);
-  border-radius:var(--r);
-  box-shadow:var(--shadow);
-  padding:18px;
-}
-.hero-logo{
-  position:relative;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:10px;
-}
-.hero-logo img{
-  width:380px;
-  border-radius:16px;
-  filter: drop-shadow(0 30px 90px rgba(124,44,255,.45));
-  z-index:2;
-}
-.glow-ring{
-  position:absolute;
-  width:420px; height:420px; border-radius:50%;
-  background:radial-gradient(circle, rgba(124,44,255,.35), transparent 65%);
-  filter: blur(54px);
-  animation:pulse 3.2s ease-in-out infinite;
-}
-@keyframes pulse{
-  0%,100%{transform:scale(1);opacity:.60}
-  50%{transform:scale(1.16);opacity:1}
-}
-
-.stats{
-  margin-top:14px;
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-}
-.stat{
-  padding:10px 12px;
-  border-radius:14px;
-  border:1px solid rgba(255,255,255,.10);
-  background:rgba(255,255,255,.03);
-}
-.stat strong{display:block;font-size:14px}
-.stat span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
-
-.section{padding:42px 0}
-.section h2{
-  margin:0 0 12px;
-  font-size:26px;
-  letter-spacing:.8px;
-}
-.section p.lead{
-  margin:0 0 18px;
-  color:var(--muted);
-  max-width:800px;
-}
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:16px;
-}
-
-.card{
-  background:linear-gradient(180deg, var(--card), var(--card2));
-  border:1px solid rgba(255,255,255,.12);
-  border-radius:var(--r);
-  box-shadow:var(--shadow2);
-  padding:16px;
-}
-.card h3{margin:0 0 8px;font-size:16px;letter-spacing:.5px}
-.muted{color:var(--muted);font-size:13px;line-height:1.5}
-
-/* ROSTER */
-.roster{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-  gap:16px;
-}
-.player{
-  position:relative;
-  overflow:hidden;
-  border-radius:var(--r);
-  border:1px solid rgba(255,255,255,.12);
-  background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
-  padding:16px;
-}
-.player:before{
-  content:"";
-  position:absolute; inset:-80px -80px auto auto;
-  width:220px;height:220px;border-radius:50%;
-  background:radial-gradient(circle, rgba(255,43,214,.18), transparent 60%);
-  filter: blur(10px);
-}
-.p-top{
-  display:flex; gap:12px; align-items:center;
-}
-.avatar{
-  width:46px;height:46px;border-radius:14px;
-  background:linear-gradient(135deg, rgba(124,44,255,.5), rgba(255,43,214,.35));
-  border:1px solid rgba(255,255,255,.14);
-  display:grid;place-items:center;
-  font-weight:900;
-  overflow:hidden;
-}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.p-name{display:flex;flex-direction:column;gap:3px}
-.p-name strong{font-size:14px;letter-spacing:.6px}
-.p-name span{font-size:12px;color:var(--muted)}
-.role{
-  margin-top:10px;
-  display:flex;gap:8px;flex-wrap:wrap;
-}
-
-/* Highlights */
-.video{
-  border-radius:var(--r);
-  overflow:hidden;
-  border:1px solid rgba(255,255,255,.12);
-  background:rgba(0,0,0,.35);
-  box-shadow:var(--shadow2);
-}
-.video iframe{width:100%;height:360px;border:0}
-
-/* Shop */
-.product{
-  display:flex; flex-direction:column; gap:10px;
-}
-.price{font-weight:900; letter-spacing:.5px}
-.small{font-size:12px;color:var(--muted)}
-.hr{
-  border:none;border-top:1px solid rgba(255,255,255,.10);
-  margin:18px 0;
-}
-
-/* Sponsors strip */
-.sponsors{
-  display:flex; gap:10px; flex-wrap:wrap;
-}
-.sponsor{
-  padding:10px 12px;
-  border-radius:14px;
-  border:1px solid rgba(255,255,255,.10);
-  background:rgba(255,255,255,.03);
-  color:var(--muted);
-  font-weight:800;
-  letter-spacing:.5px;
-}
-
-/* Footer */
-.footer{
-  padding:24px 0 40px;
-  border-top:1px solid rgba(255,255,255,.10);
-  color:var(--muted);
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
-}
-
-@media(max-width:980px){
-  .navlinks{display:none} /* clean mobile */
-  .hero-grid{grid-template-columns:1fr}
-  h1{font-size:46px}
-  .video iframe{height:260px}
-  .stats{grid-template-columns:1fr}
-}
-</style>
+    /* FOOTER */
+    .footer{
+      padding:26px 0 40px;
+      border-top:1px solid rgba(255,255,255,.08);
+      color:var(--muted);
+      font-size:13px;
+    }
+    .footerRow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .smallLinks{display:flex;gap:10px;flex-wrap:wrap}
+    .smallLinks a{opacity:.9}
+    .smallLinks a:hover{opacity:1;color:var(--text)}
+  </style>
 </head>
 
 <body>
+  <!-- NAV -->
+  <header class="nav">
+    <div class="wrap inner">
+      <a class="brand" href="#top">
+        <img src="assets/mqk-logo.png" alt="MQK Logo" />
+        <div>
+          <div>MQK Esports</div>
+          <span>Official</span>
+        </div>
+      </a>
 
-<header class="topbar">
-  <div class="wrap nav">
-    <div class="brand">
-      <div class="badge">MQK</div>
-      <div class="name">
-        <strong>MQK ESPORTS</strong>
-        <span>Official Clan • Content • Drops</span>
-      </div>
+      <nav class="links">
+        <a href="#about">About</a>
+        <a href="#roster">Roster</a>
+        <a href="#socials">Socials</a>
+        <a href="#merch">Merch</a>
+      </nav>
     </div>
-
-    <nav class="navlinks">
-      <a href="#about">ABOUT</a>
-      <a href="#roster">ROSTER</a>
-      <a href="#highlights">HIGHLIGHTS</a>
-      <a href="#shop">SHOP</a>
-      <a href="#sponsors">SPONSORS</a>
-    </nav>
-
-    <div class="cta-row">
-      <a class="btn ghost" href="https://discord.gg/ap2cRWXXv">DISCORD</a>
-      <a class="btn primary" href="#join">JOIN MQK</a>
-    </div>
-  </div>
-</header>
-
-<main>
+  </header>
 
   <!-- HERO -->
-  <section class="hero">
-    <div class="arena"></div>
-    <div class="wrap">
-      <div class="hero-grid">
+  <main id="top" class="hero">
+    <div class="wrap heroGrid">
 
-        <div>
-          <div class="kicker">
-            <span class="dot"></span>
-            <span class="pill">PRO ORG VIBE</span>
-            <span class="pill">PURPLE GLOW</span>
-            <span class="pill">MQKDAKIDD</span>
-          </div>
-
-          <h1 class="glowtext">MQK ESPORTS</h1>
+      <section class="panel">
+        <div class="content">
+          <div class="kicker"><span class="dot"></span> BUILT DIFFERENT • MQK ONLY</div>
+          <h1>MQK Esports</h1>
           <p class="sub">
-            Competitive gaming + creator culture. Built to win, built to grow, built different.
-            Watch the content, rep the drop, join the movement.
+            Competitive energy + content + real community. MQK is a gaming clan built around
+            highlights, teamwork, and growth — from the courts to the sticks.
           </p>
 
-          <div class="hero-actions">
-            <a class="btn primary" href="#highlights">WATCH HIGHLIGHTS</a>
-            <a class="btn" href="#shop">SHOP DROPS</a>
-            <a class="btn" href="https://www.instagram.com/mqkdakidd/">INSTAGRAM</a>
-          </div>
-
-          <div class="stats">
-            <div class="stat"><strong>Games</strong><span>2K • Fortnite • COD</span></div>
-            <div class="stat"><strong>Content</strong><span>YouTube • TikTok • Twitch</span></div>
-            <div class="stat"><strong>Community</strong><span>Discord HQ</span></div>
+          <div class="ctaRow">
+            <a class="btn primary" href="#socials">Watch & Follow</a>
+            <a class="btn" href="#roster">Meet the Roster</a>
+            <a class="btn" href="#merch">Merch Drop Info</a>
           </div>
         </div>
+      </section>
 
-        <div class="hero-card">
-          <div class="hero-logo">
-            <img src="assets/mqk-logo.png" alt="MQK Logo">
-            <div class="glow-ring"></div>
+      <aside class="panel">
+        <div class="content sideCard">
+          <div class="miniTitle">MQK Status</div>
+          <div class="miniText">
+            Site is live on GitHub Pages. Next step is adding player pics + merch checkout.
           </div>
-          <p class="muted" style="margin:12px 0 0;">
-            Official MQK identity. (Tip: upload your logo as <b>assets/mqk-logo.png</b>)
-          </p>
-        </div>
 
-      </div>
+          <div class="statRow">
+            <div class="stat">
+              <b>Roster</b>
+              <span>Active members listed</span>
+            </div>
+            <div class="stat">
+              <b>Merch</b>
+              <span>Coming soon</span>
+            </div>
+          </div>
+
+          <div class="badge">⚡ Pro look • Original design</div>
+          <div class="miniText">Tip: refresh with <b>Ctrl + Shift + R</b> after commits.</div>
+        </div>
+      </aside>
+
     </div>
-  </section>
+  </main>
 
   <!-- ABOUT -->
   <section class="section" id="about">
     <div class="wrap">
-      <h2>ABOUT MQK</h2>
-      <p class="lead">
-        MQK is a competitive esports clan and lifestyle brand led by MQKDAKIDD — built around performance,
-        creativity, and community. This site is HQ for content, drops, and recruitment.
+      <h2>About MQK</h2>
+      <p>
+        MQK is a modern gaming clan focused on competitive play, content creation, and building a real fanbase.
+        This site is the official hub for videos, team updates, and merch drops — all in one place.
       </p>
-
-      <div class="grid">
-        <div class="card">
-          <h3>MISSION</h3>
-          <p class="muted">Create a winning culture and a real brand people can rep online and in real life.</p>
-        </div>
-        <div class="card">
-          <h3>IDENTITY</h3>
-          <p class="muted">Futuristic purple glow esports vibes + street/bonfire style collections.</p>
-        </div>
-        <div class="card">
-          <h3>HQ</h3>
-          <p class="muted">Everything routes through Discord. Tryouts, announcements, drops, and events live there.</p>
-        </div>
-      </div>
     </div>
   </section>
 
   <!-- ROSTER -->
   <section class="section" id="roster">
     <div class="wrap">
-      <h2>ROSTER</h2>
-      <p class="lead">Put your squad here like a real org. (You can rename everyone anytime.)</p>
+      <h2>MQK Roster</h2>
+      <p>Official lineup • Clean esports presentation • Player pics can be added later.</p>
 
-      <div class="roster">
-        <div class="player">
-          <div class="p-top">
+      <div class="rosterGrid">
+        <article class="card leader">
+          <div class="top">
             <div class="avatar">MK</div>
-            <div class="p-name">
-              <strong>MQKDAKIDD</strong>
+            <div class="name">
+              <h3>MQK_DA_KIDD</h3>
               <span>Founder / Leader</span>
             </div>
           </div>
-          <div class="role">
-            <span class="pill">I.G.L.</span>
-            <span class="pill">Content</span>
-            <span class="pill">Brand</span>
+          <div class="tags">
+            <span class="tag">Leader</span><span class="tag">2K</span><span class="tag">Content</span>
           </div>
-        </div>
+        </article>
 
-        <div class="player">
-          <div class="p-top">
+        <article class="card">
+          <div class="top">
+            <div class="avatar">MP</div>
+            <div class="name">
+              <h3>MQK_Peakin</h3>
+              <span>Core Member</span>
+            </div>
+          </div>
+          <div class="tags">
+            <span class="tag">2K</span><span class="tag">Clips</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <div class="avatar">KV</div>
+            <div class="name">
+              <h3>MQK_K33VO</h3>
+              <span>Core Member</span>
+            </div>
+          </div>
+          <div class="tags">
+            <span class="tag">Shot Creator</span><span class="tag">2K</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <div class="avatar">H5</div>
+            <div class="name">
+              <h3>MQK_Hunch52</h3>
+              <span>Core Member</span>
+            </div>
+          </div>
+          <div class="tags">
+            <span class="tag">Defense</span><span class="tag">2K</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <div class="avatar">SD</div>
+            <div class="name">
+              <h3>ShowtimeDeuce2k</h3>
+              <span>Core Member</span>
+            </div>
+          </div>
+          <div class="tags">
+            <span class="tag">Highlights</span><span class="tag">2K</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <div class="avatar">Z1</div>
+            <div class="name">
+              <h3>MQK_Zayee1</h3>
+              <span>Core Member</span>
+            </div>
+          </div>
+          <div class="tags">
+            <span class="tag">Clutch</span><span class="tag">2K</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <div class="avatar">DB</div>
+            <div class="name">
+              <h3>MQK_TRULY_DB</h3>
+              <span>Core Member</span>
+            </div>
+          </div>
+          <div class="tags">
+            <span class="tag">Support</span><span class="tag">2K</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <div class="avatar">LK</div>
+            <div class="name">
+              <h3>MQK_LOWKEY</h3>
+              <span>Core Member</span>
+            </div>
+          </div>
+          <div class="tags">
+            <span class="tag">Stealth</span><span class="tag">2K</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="top">
             <div class="avatar">JY</div>
-            <div class="p-name">
-              <strong>MQK_JAY</strong>
-              <span>Player</span>
+            <div class="name">
+              <h3>MQK_JAYO_</h3>
+              <span>Core Member</span>
             </div>
           </div>
-          <div class="role">
-            <span class="pill">2K</span>
-            <span class="pill">Clips</span>
+          <div class="tags">
+            <span class="tag">Playmaker</span><span class="tag">2K</span>
           </div>
-        </div>
+        </article>
 
-        <div class="player">
-          <div class="p-top">
-            <div class="avatar">SH</div>
-            <div class="p-name">
-              <strong>MQK_SHIESTY</strong>
-              <span>Player</span>
-            </div>
-          </div>
-          <div class="role">
-            <span class="pill">Fortnite</span>
-            <span class="pill">Aggro</span>
-          </div>
-        </div>
-
-        <div class="player">
-          <div class="p-top">
-            <div class="avatar">DC</div>
-            <div class="p-name">
-              <strong>MQK_DEEBO</strong>
-              <span>Player</span>
-            </div>
-          </div>
-          <div class="role">
-            <span class="pill">COD</span>
-            <span class="pill">Anchor</span>
-          </div>
-        </div>
       </div>
-
-      <hr class="hr">
-      <p class="muted">
-        Want player photos? Upload in <b>assets/</b> (example: <b>player1.jpg</b>) and I’ll wire them in.
-      </p>
     </div>
   </section>
 
-  <!-- HIGHLIGHTS -->
-  <section class="section" id="highlights">
+  <!-- SOCIALS -->
+  <section class="section" id="socials">
     <div class="wrap">
-      <h2>HIGHLIGHTS</h2>
-      <p class="lead">Your content should be the centerpiece — like a real org media page.</p>
+      <h2>MQK Socials</h2>
+      <p>Tap a platform to join the movement.</p>
 
-      <div class="grid">
-        <div class="card">
-          <h3>YOUTUBE</h3>
-          <p class="muted">Main channel</p>
-          <a class="btn primary" href="https://youtube.com/@mqk_da_kidd290">OPEN YOUTUBE</a>
-        </div>
-
-        <div class="card">
-          <h3>TIKTOK</h3>
-          <p class="muted">Short clips + edits</p>
-          <a class="btn primary" href="https://www.tiktok.com/@mqkdakidd">OPEN TIKTOK</a>
-        </div>
-
-        <div class="card">
-          <h3>TWITCH</h3>
-          <p class="muted">Live streams</p>
-          <a class="btn primary" href="https://www.twitch.tv/mqkdakidd">OPEN TWITCH</a>
-        </div>
-
-        <div class="card">
-          <h3>DISCORD</h3>
-          <p class="muted">HQ / tryouts / drops</p>
-          <a class="btn primary" href="https://discord.gg/ap2cRWXXv">JOIN DISCORD</a>
-        </div>
+      <div class="socialGrid">
+        <a class="social" href="https://youtube.com/@mqk_da_kidd290?si=ElwVvWF2nW6xEEqG" target="_blank" rel="noopener">YouTube</a>
+        <a class="social" href="https://www.tiktok.com/@mqkdakidd" target="_blank" rel="noopener">TikTok</a>
+        <a class="social" href="https://www.twitch.tv/videos/2648305556" target="_blank" rel="noopener">Twitch</a>
+        <a class="social" href="https://discord.gg/ap2cRWXXv" target="_blank" rel="noopener">Discord</a>
+        <a class="social" href="https://www.instagram.com/mqkdakidd?igsh=eHYxdXo0cmw3OWI4&utm_source=qr" target="_blank" rel="noopener">Instagram</a>
       </div>
 
-      <div style="margin-top:18px" class="video">
-        <!-- Replace VIDEO_ID with a real YouTube video ID if you want a specific highlight -->
-        <iframe
-          src="https://www.youtube.com/embed?listType=user_uploads&list=mqk_da_kidd290"
-          title="MQK YouTube Highlights"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen>
-        </iframe>
+      <div class="note">
+        Want a “Join MQK” form on this page? I can add it next (no sign-in required).
       </div>
-
-      <p class="small" style="margin-top:10px">
-        If the embed doesn’t load (YouTube sometimes blocks some formats), tell me your favorite highlight link
-        and I’ll switch it to a single video embed.
-      </p>
     </div>
   </section>
 
-  <!-- SHOP -->
-  <section class="section" id="shop">
+  <!-- MERCH -->
+  <section class="section" id="merch">
     <div class="wrap">
-      <h2>SHOP DROPS</h2>
-      <p class="lead">Merch section designed like a real org store. PayPal-ready buttons below.</p>
+      <h2>Merch & Apparel</h2>
+      <p>Bonfire fits, hoodies, tees, and accessories — MQK approved. Checkout can be added with PayPal links.</p>
 
-      <div class="grid">
-        <div class="card product">
-          <h3>MQK “NEON CORE” TEE</h3>
-          <div class="muted">Purple glow, official esports drop</div>
-          <div class="price">$29.99 <span class="small">(placeholder)</span></div>
-          <a class="btn primary" href="#" onclick="alert('PayPal button coming next. Tell me if you want PayPal Checkout or a Shopify-style store.');return false;">BUY (PAYPAL SOON)</a>
-          <div class="small">Tip: once you create PayPal buttons, we paste your PayPal link here.</div>
+      <div class="merchGrid">
+        <div class="merchCard">
+          <b>Drop #1 (Coming Soon)</b>
+          <p>Logo tee, hoodie, and “Official MQK” collection.</p>
+          <div class="badge">🟣 Purple/Cyan • Midnight Neon</div>
         </div>
 
-        <div class="card product">
-          <h3>MQK “BONFIRE FIT” SHIRT</h3>
-          <div class="muted">Cow print / western energy collection</div>
-          <div class="price">$44.99 <span class="small">(placeholder)</span></div>
-          <a class="btn primary" href="#" onclick="alert('PayPal button coming next.');return false;">BUY (PAYPAL SOON)</a>
-          <div class="small">Add real product images in assets/ and I’ll display them.</div>
-        </div>
-
-        <div class="card product">
-          <h3>MQK GAMING ACCESSORY</h3>
-          <div class="muted">Controller grip / sticker pack / keychain</div>
-          <div class="price">$14.99 <span class="small">(placeholder)</span></div>
-          <a class="btn primary" href="#" onclick="alert('PayPal button coming next.');return false;">BUY (PAYPAL SOON)</a>
-          <div class="small">We can add variants (colors/sizes) later.</div>
+        <div class="merchCard">
+          <b>PayPal Checkout</b>
+          <p>
+            When you’re ready, we can add PayPal buttons for each item.
+            For now, this is a placeholder.
+          </p>
+          <a class="btn primary" href="#" onclick="alert('PayPal checkout coming soon!'); return false;">Buy (Coming Soon)</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SPONSORS -->
-  <section class="section" id="sponsors">
-    <div class="wrap">
-      <h2>SPONSORS / PARTNERS</h2>
-      <p class="lead">Looks official even while you’re building. Replace with real partners later.</p>
-
-      <div class="sponsors">
-        <div class="sponsor">MQK NETWORK</div>
-        <div class="sponsor">COMMUNITY POWERED</div>
-        <div class="sponsor">DROPS + CONTENT</div>
-        <div class="sponsor">OPEN TO SPONSORS</div>
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap footerRow">
+      <div>© <span id="year"></span> MQK Esports • All rights reserved.</div>
+      <div class="smallLinks">
+        <a href="#top">Top</a>
+        <a href="#roster">Roster</a>
+        <a href="#socials">Socials</a>
+        <a href="#merch">Merch</a>
       </div>
-    </div>
-  </section>
-
-  <!-- JOIN -->
-  <section class="section" id="join">
-    <div class="wrap">
-      <h2>JOIN MQK</h2>
-      <div class="card">
-        <p class="muted">
-          Want to join the roster, create content, or help build the brand? Apply through Discord.
-        </p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <a class="btn primary" href="https://discord.gg/ap2cRWXXv">APPLY IN DISCORD</a>
-          <a class="btn" href="https://www.instagram.com/mqkdakidd/">DM ON IG</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="wrap footer">
-    <div>© 2026 MQK Esports • Built Different.</div>
-    <div>
-      <a href="https://youtube.com/@mqk_da_kidd290">YouTube</a> •
-      <a href="https://www.tiktok.com/@mqkdakidd">TikTok</a> •
-      <a href="https://www.twitch.tv/mqkdakidd">Twitch</a> •
-      <a href="https://discord.gg/ap2cRWXXv">Discord</a> •
-      <a href="https://www.instagram.com/mqkdakidd/">Instagram</a>
     </div>
   </footer>
 
-</main>
-
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
+
+
+
+          
